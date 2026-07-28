@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="릴스에서 본 차량 냄새 관리 3단계템 링크 페이지"
+    />
+    <title>차 냄새 3단계템</title>
+    <style>
+      :root {
+        --bg: #e9e4ed;
+        --card: rgba(255, 255, 255, 0.82);
+        --card-strong: #ffffff;
+        --ink: #171717;
+        --muted: #6f6873;
+        --line: rgba(23, 23, 23, 0.1);
+        --soft-line: rgba(255, 255, 255, 0.58);
+        --green: #2d7b57;
+        --lime: #d9ff59;
+        --coral: #ff695f;
+        --amber: #f1a83b;
+        --shadow: 0 18px 44px rgba(42, 34, 54, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        background:
+          radial-gradient(circle at 18% 8%, rgba(255, 255, 255, 0.95), transparent 28%),
+          linear-gradient(145deg, #f1edf3 0%, var(--bg) 42%, #d9d1df 100%);
+        color: var(--ink);
+        font-family:
+          Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui,
+          sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:focus-visible {
+        outline: 3px solid var(--lime);
+        outline-offset: 4px;
+      }
+
+      .wrap {
+        width: min(100%, 460px);
+        min-height: 100svh;
+        margin: 0 auto;
+        padding: 18px 14px 94px;
+      }
+
+      .profile {
+        display: grid;
+        gap: 18px;
+      }
+
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .handle {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1;
+        font-weight: 950;
+        letter-spacing: 0;
+      }
+
+      .handle span {
+        display: block;
+        margin-top: 6px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .ad {
+        min-height: 30px;
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0 10px;
+        background: rgba(255, 255, 255, 0.62);
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 900;
+        white-space: nowrap;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--soft-line);
+        border-radius: 8px;
+        padding: 22px 18px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.62)),
+          var(--card);
+        box-shadow: var(--shadow);
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        width: 114px;
+        height: 114px;
+        right: -44px;
+        top: -36px;
+        border-radius: 999px;
+        background: rgba(217, 255, 89, 0.55);
+      }
+
+      .label {
+        position: relative;
+        z-index: 1;
+        margin: 0 0 10px;
+        color: var(--green);
+        font-size: 12px;
+        font-weight: 950;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        font-size: 34px;
+        line-height: 1.03;
+        letter-spacing: 0;
+        font-weight: 950;
+      }
+
+      h1 strong {
+        display: block;
+        color: var(--coral);
+        font-weight: inherit;
+      }
+
+      .hero p:last-child {
+        position: relative;
+        z-index: 1;
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.55;
+        font-weight: 750;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .steps a {
+        min-height: 52px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--soft-line);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.62);
+        color: #2c2830;
+        font-size: 13px;
+        font-weight: 950;
+        box-shadow: 0 10px 24px rgba(42, 34, 54, 0.08);
+      }
+
+      .today {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border: 1px solid var(--soft-line);
+        border-radius: 8px;
+        padding: 13px 14px;
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .today p {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 950;
+      }
+
+      .today span {
+        display: block;
+        margin-top: 3px;
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 750;
+      }
+
+      .today strong {
+        color: var(--green);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .link-card {
+        display: grid;
+        grid-template-columns: 78px minmax(0, 1fr) 42px;
+        gap: 12px;
+        align-items: center;
+        min-height: 104px;
+        border: 1px solid var(--soft-line);
+        border-radius: 8px;
+        padding: 9px 10px 9px 9px;
+        background: var(--card);
+        box-shadow: 0 14px 30px rgba(42, 34, 54, 0.12);
+        transition:
+          transform 160ms ease,
+          background 160ms ease;
+      }
+
+      .link-card:hover {
+        transform: translateY(-2px);
+        background: var(--card-strong);
+      }
+
+      .thumb {
+        position: relative;
+        width: 78px;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 7px;
+        background: #ffffff;
+      }
+
+      .thumb::before,
+      .thumb::after {
+        content: "";
+        position: absolute;
+        display: none;
+      }
+
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+      }
+
+      .clean .thumb {
+        background: #f7f7f5;
+      }
+
+      .clean .thumb::before {
+        width: 42px;
+        height: 19px;
+        left: 16px;
+        top: 35px;
+        border-radius: 999px;
+        background: #171717;
+        box-shadow: 18px 11px 0 -8px rgba(255, 255, 255, 0.85);
+      }
+
+      .clean .thumb::after {
+        width: 46px;
+        height: 4px;
+        left: 18px;
+        top: 60px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .deodor .thumb {
+        background: #f7f8f4;
+      }
+
+      .deodor .thumb::before {
+        width: 18px;
+        height: 50px;
+        left: 30px;
+        top: 17px;
+        border-radius: 8px;
+        background: #ffffff;
+        box-shadow: 0 -8px 0 -3px #2d7b57;
+      }
+
+      .deodor .thumb::after {
+        width: 34px;
+        height: 10px;
+        left: 22px;
+        top: 16px;
+        border-radius: 999px;
+        background: rgba(45, 123, 87, 0.9);
+      }
+
+      .scent .thumb {
+        background: #fbfaf6;
+      }
+
+      .scent .thumb::before {
+        width: 42px;
+        height: 48px;
+        left: 18px;
+        top: 21px;
+        border-radius: 8px 8px 18px 18px;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: inset 0 0 0 7px rgba(241, 168, 59, 0.2);
+      }
+
+      .scent .thumb::after {
+        width: 24px;
+        height: 5px;
+        left: 27px;
+        top: 16px;
+        border-radius: 999px;
+        background: #171717;
+      }
+
+      .copy {
+        min-width: 0;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 22px;
+        border-radius: 8px;
+        padding: 0 8px;
+        background: rgba(45, 123, 87, 0.1);
+        color: var(--green);
+        font-size: 11px;
+        font-weight: 950;
+      }
+
+      .link-card h2 {
+        margin: 6px 0 4px;
+        color: var(--ink);
+        font-size: 18px;
+        line-height: 1.15;
+        letter-spacing: 0;
+        font-weight: 950;
+      }
+
+      .link-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.38;
+        font-weight: 750;
+      }
+
+      .go {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 8px;
+        background: #171717;
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 950;
+      }
+
+      .note {
+        margin: 3px 2px 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.55;
+        font-weight: 700;
+      }
+
+      .bottom-cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 10;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        background: linear-gradient(180deg, rgba(233, 228, 237, 0), rgba(233, 228, 237, 0.96) 28%);
+      }
+
+      .bottom-cta a {
+        width: min(100%, 432px);
+        min-height: 56px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-radius: 8px;
+        padding: 0 16px;
+        background: #171717;
+        color: #ffffff;
+        box-shadow: 0 18px 44px rgba(23, 23, 23, 0.22);
+        font-weight: 950;
+      }
+
+      .bottom-cta span {
+        color: var(--lime);
+      }
+
+      @media (min-width: 760px) {
+        body {
+          display: grid;
+          place-items: center;
+          padding: 28px;
+        }
+
+        .wrap {
+          min-height: auto;
+          border: 1px solid rgba(255, 255, 255, 0.74);
+          border-radius: 8px;
+          box-shadow: 0 30px 80px rgba(42, 34, 54, 0.22);
+        }
+      }
+
+      @media (max-width: 360px) {
+        .handle {
+          font-size: 21px;
+        }
+
+        h1 {
+          font-size: 30px;
+        }
+
+        .link-card {
+          grid-template-columns: 70px minmax(0, 1fr) 36px;
+        }
+
+        .thumb {
+          width: 70px;
+        }
+
+        .go {
+          width: 34px;
+          height: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="profile" aria-label="인스타그램 프로필 링크">
+        <header class="top">
+          <p class="handle">
+            @car.reset.note
+            <span>릴스 속 차량 관리템 모음</span>
+          </p>
+          <span class="ad">광고 포함</span>
+        </header>
+
+        <section class="hero">
+          <p class="label">오늘 릴스에서 본 순서</p>
+          <h1>
+            냄새 나는 차는
+            <strong>향보다 순서가 먼저.</strong>
+          </h1>
+          <p>
+            차 문 열었을 때 첫 공기가 답답하다면, 방향제부터 바꾸지 말고
+            먼지 제거, 탈취, 향 순서로 정리하세요.
+          </p>
+        </section>
+
+        <nav class="steps" aria-label="빠른 이동">
+          <a href="#clean">1. 청소</a>
+          <a href="#deodor">2. 탈취</a>
+          <a href="#scent">3. 향</a>
+        </nav>
+
+        <section class="today" aria-label="릴스 상품 안내">
+          <p>
+            차에 사람 태우기 전 10분 루틴
+            <span>먼지 제거 → 탈취 → 은은한 향</span>
+          </p>
+          <strong>순서대로 보기</strong>
+        </section>
+
+        <section class="list" aria-label="상품 링크 목록">
+          <a
+            class="link-card clean"
+            id="clean"
+            href="https://link.coupang.com/a/fKufZopVPo"
+            target="_blank"
+            rel="noreferrer sponsored"
+          >
+            <span class="thumb">
+              <img src="청소기.png" alt="차량용 무선 미니 청소기" />
+            </span>
+            <span class="copy">
+              <span class="pill">1번 | 먼지 제거</span>
+              <h2>무선 미니 청소기</h2>
+              <p>매트, 페달 주변, 시트 틈 먼지를 먼저 빼야 냄새가 덜 올라와요.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+
+          <a
+            class="link-card deodor"
+            id="deodor"
+            href="https://link.coupang.com/a/fKukW4iVA4"
+            target="_blank"
+            rel="noreferrer sponsored"
+          >
+            <span class="thumb">
+              <img src="탈취제.png" alt="차량용 탈취제" />
+            </span>
+            <span class="copy">
+              <span class="pill">2번 | 꿉꿉함 정리</span>
+              <h2>차량용 탈취제</h2>
+              <p>향으로 덮기 전, 남아있는 냄새를 한 번 더 잡는 단계예요.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+
+          <a
+            class="link-card scent"
+            id="scent"
+            href="https://link.coupang.com/a/fKvx5lhmYC"
+            target="_blank"
+            rel="noreferrer sponsored"
+          >
+            <span class="thumb">
+              <img src="방향제.png" alt="팩토리 노멀 차량용 방향제" />
+            </span>
+            <span class="copy">
+              <span class="pill">3번 | 첫인상 마무리</span>
+              <h2>팩토리 노멀 방향제</h2>
+              <p>청소와 탈취 뒤에 더하면 향이 과하지 않고 깔끔하게 남아요.</p>
+            </span>
+            <span class="go" aria-hidden="true">›</span>
+          </a>
+        </section>
+
+        <p class="note">
+          [광고] 이 페이지는 쿠팡 파트너스 활동의 일환으로 이에 따른
+          수수료를 제공받습니다. 상품 가격과 재고는 쿠팡 페이지에서 최종
+          확인해주세요.
+        </p>
+      </section>
+    </main>
+
+    <aside class="bottom-cta" aria-label="하단 빠른 링크">
+      <a
+        href="https://link.coupang.com/a/fKufZopVPo"
+        target="_blank"
+        rel="noreferrer sponsored"
+      >
+        <strong>냄새 잡는 첫 단계부터 보기</strong>
+        <span>청소기</span>
+      </a>
+    </aside>
+  </body>
+</html>
